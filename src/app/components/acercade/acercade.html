@@ -1,0 +1,89 @@
+<div class="about-container">
+  <!-- Header -->
+  <header class="about-header">
+    <h1>🍕 {{ pizzeriaInfo.name }}</h1>
+    <p class="slogan">{{ pizzeriaInfo.slogan }}</p>
+  </header>
+
+  <!-- Contenido Principal -->
+  <div class="about-content">
+    
+    <!-- Historia -->
+    <section class="info-section">
+      <div class="info-card">
+        <h2>📖 Nuestra Historia</h2>
+        <p>{{ pizzeriaInfo.description }}</p>
+        <div class="founded-badge">
+          Fundado en {{ pizzeriaInfo.founded }}
+        </div>
+      </div>
+    </section>
+
+    <!-- Misión -->
+    <section class="info-section">
+      <div class="info-card">
+        <h2>🎯 Nuestra Misión</h2>
+        <p>{{ pizzeriaInfo.mission }}</p>
+      </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="info-section">
+      <div class="info-card">
+        <h2>💎 Nuestros Valores</h2>
+        <div class="values-list">
+          @for (value of pizzeriaInfo.values; track value) {
+            <div class="value-item">
+              <span class="value-icon">✓</span>
+              <span>{{ value }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Especialidades -->
+    <section class="info-section">
+      <div class="info-card">
+        <h2>🌟 Especialidades</h2>
+        <div class="specialties-grid">
+          @for (specialty of pizzeriaInfo.specialties; track specialty) {
+            <div class="specialty-item">
+              <span class="specialty-icon">🍴</span>
+              <span>{{ specialty }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipo -->
+    <section class="info-section">
+      <div class="info-card">
+        <h2>👨‍🍳 Nuestro Equipo</h2>
+        <div class="team-grid">
+          @for (member of pizzeriaInfo.team; track member.name) {
+            <div class="team-member">
+              <h3>{{ member.name }}</h3>
+              <p class="role">{{ member.role }}</p>
+              <p class="member-description">{{ member.description }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Llamada a la acción -->
+    <section class="cta-section">
+      <div class="cta-card">
+        <h2>¿Listo para probar la verdadera pizza italiana?</h2>
+        <p>Visítanos y descubre por qué somos la pizzería favorita de la ciudad</p>
+        <div class="cta-buttons">
+          <button class="cta-btn primary">Ver Menú</button>
+          <button class="cta-btn secondary">Hacer Reservación</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>

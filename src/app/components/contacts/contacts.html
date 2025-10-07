@@ -1,0 +1,243 @@
+<div class="contact-container">
+  <!-- Header -->
+  <header class="contact-header">
+    <div class="header-content">
+      <h1>🍕 {{ pizzeriaInfo.name }}</h1>
+      <p class="slogan">{{ pizzeriaInfo.slogan }}</p>
+      <p class="description">{{ pizzeriaInfo.description }}</p>
+      <div class="status-badge" [class.open]="isOpenNow()">
+        {{ getCurrentStatus() }}
+      </div>
+    </div>
+  </header>
+
+  <div class="contact-content">
+    <!-- Información de Contacto -->
+    <section class="info-section">
+      <div class="info-card">
+        <h2>📞 Contáctanos</h2>
+        
+        <div class="contact-methods">
+          <!-- Dirección -->
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-details">
+              <h3>Dirección</h3>
+              <p>{{ pizzeriaInfo.address }}</p>
+              <p>{{ pizzeriaInfo.city }}</p>
+              <button (click)="openMaps()" class="action-btn map-btn">
+                🗺️ Ver en Maps
+              </button>
+            </div>
+          </div>
+
+          <!-- Teléfonos -->
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-details">
+              <h3>Teléfonos</h3>
+              <div class="phones">
+                @for (phone of pizzeriaInfo.phones; track phone) {
+                  <p (click)="callPhone(phone)" class="phone-link">
+                    {{ phone }}
+                  </p>
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-details">
+              <h3>Email</h3>
+              <p (click)="sendEmail()" class="email-link">
+                {{ pizzeriaInfo.email }}
+              </p>
+            </div>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="contact-item">
+            <div class="contact-icon">💬</div>
+            <div class="contact-details">
+              <h3>WhatsApp</h3>
+              <p>{{ pizzeriaInfo.whatsapp }}</p>
+              <button (click)="openWhatsApp()" class="action-btn whatsapp-btn">
+                💬 Enviar WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horarios -->
+      <div class="info-card">
+        <h2>🕒 Horarios de Atención</h2>
+        <div class="hours-list">
+          @for (schedule of pizzeriaInfo.hours; track schedule.day) {
+            <div class="hour-item">
+              <span class="day">{{ schedule.day }}</span>
+              <span class="time">{{ schedule.hours }}</span>
+            </div>
+          }
+        </div>
+        <p class="special-hours">{{ pizzeriaInfo.specialHours }}</p>
+      </div>
+
+      <!-- Características -->
+      <div class="info-card">
+        <h2>🌟 Lo que Ofrecemos</h2>
+        <ul class="features-list">
+          @for (feature of pizzeriaInfo.features; track feature) {
+            <li>{{ feature }}</li>
+          }
+        </ul>
+      </div>
+
+      <!-- Redes Sociales -->
+      <div class="info-card">
+        <h2>🌐 Síguenos en Redes</h2>
+        <div class="social-grid">
+          @for (social of pizzeriaInfo.socialMedia; track social.name) {
+            <div class="social-item" (click)="openSocialMedia(social.url)">
+              <span class="social-icon">{{ social.icon }}</span>
+              <div class="social-details">
+                <strong>{{ social.name }}</strong>
+                <span>{{ social.handle }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de Contacto -->
+    <section class="form-section">
+      <div class="form-card">
+        <h2>📝 Envíanos un Mensaje</h2>
+        <p>¿Tienes alguna pregunta, sugerencia o quieres hacer una reservación? Escríbenos.</p>
+
+        <!-- Mensajes de estado -->
+        @if (submitSuccess) {
+          <div class="alert success">
+            ✅ ¡Mensaje enviado con éxito! Te contactaremos pronto.
+          </div>
+        }
+
+        @if (submitError) {
+          <div class="alert error">
+            ❌ Por favor completa todos los campos requeridos.
+          </div>
+        }
+
+        <form (ngSubmit)="onSubmit()" #contactForm="ngForm" class="contact-form">
+          <!-- Nombre -->
+          <div class="form-group">
+            <label for="name">Nombre completo *</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              [(ngModel)]="contactData.name"
+              required
+              placeholder="Tu nombre completo"
+              class="form-input"
+            >
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              [(ngModel)]="contactData.email"
+              required
+              placeholder="tu.email@ejemplo.com"
+              class="form-input"
+            >
+          </div>
+
+          <!-- Teléfono -->
+          <div class="form-group">
+            <label for="phone">Teléfono *</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              [(ngModel)]="contactData.phone"
+              required
+              placeholder="+52 55 1234 5678"
+              class="form-input"
+            >
+          </div>
+
+          <!-- Asunto -->
+          <div class="form-group">
+            <label for="subject">Asunto *</label>
+            <select
+              id="subject"
+              name="subject"
+              [(ngModel)]="contactData.subject"
+              required
+              class="form-select"
+            >
+              <option value="">Selecciona un asunto</option>
+              @for (subject of subjects; track subject) {
+                <option [value]="subject">
+                  {{ subject }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <!-- Mensaje -->
+          <div class="form-group">
+            <label for="message">Mensaje *</label>
+            <textarea
+              id="message"
+              name="message"
+              [(ngModel)]="contactData.message"
+              required
+              placeholder="Escribe tu mensaje aquí..."
+              rows="6"
+              class="form-textarea"
+            ></textarea>
+          </div>
+
+          <!-- Botón de envío -->
+          <button 
+            type="submit" 
+            class="submit-btn"
+            [disabled]="isSubmitting"
+            [class.loading]="isSubmitting"
+          >
+            @if (!isSubmitting) {
+              <span>📤 Enviar Mensaje</span>
+            }
+            @if (isSubmitting) {
+              <span>⏳ Enviando...</span>
+            }
+          </button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mapa (placeholder) -->
+  <section class="map-section">
+    <div class="map-placeholder">
+      <h3>📍 Nuestra Ubicación</h3>
+      <p>{{ pizzeriaInfo.address }}, {{ pizzeriaInfo.city }}</p>
+      <div class="map-image">
+        <div class="map-overlay">
+          <button (click)="openMaps()" class="map-action-btn">
+            🗺️ Abrir en Google Maps
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

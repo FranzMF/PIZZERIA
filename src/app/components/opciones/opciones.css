@@ -1,0 +1,48 @@
+body {
+  background-color: #fff8f0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.titulo-seccion {
+  color: #b33a3a;
+  font-weight: 700;
+}
+
+.pizza-card {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.pizza-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.pizza-card img {
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-body {
+  background-color: #fff;
+}
+
+.price {
+  font-weight: bold;
+  color: #e63946;
+  font-size: 1.1rem;
+}
+
+.btn-primary {
+  background-color: #e63946;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 20px;
+  transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #b81e27;
+}

@@ -1,0 +1,164 @@
+<div class="menu-container">
+  <!-- Header del Menú -->
+  <header class="menu-header">
+    <h1>🍕 Menú de Pizzería Italia</h1>
+    <p>Descubre nuestras deliciosas especialidades</p>
+  </header>
+
+  <!-- Filtros y Búsqueda -->
+  <div class="filters-section">
+    <div class="search-bar">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        placeholder="Buscar pizzas, ingredientes..."
+        class="search-input"
+      >
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <div class="filter-controls">
+      <select [(ngModel)]="sortBy" class="filter-select">
+        <option value="name">Ordenar por nombre</option>
+        <option value="price">Precio: menor a mayor</option>
+        <option value="price-desc">Precio: mayor a menor</option>
+      </select>
+
+      <label class="filter-checkbox">
+        <input type="checkbox" [(ngModel)]="showOnlyAvailable">
+        Solo disponibles
+      </label>
+
+      <label class="filter-checkbox">
+        <input type="checkbox" [(ngModel)]="showOnlyVegetarian">
+        Solo vegetarianos
+      </label>
+    </div>
+  </div>
+
+  <!-- Categorías -->
+  <nav class="categories-nav">
+    <button
+      *ngFor="let category of categories"
+      [class.active]="selectedCategory === category.id"
+      (click)="selectedCategory = category.id"
+      class="category-btn"
+    >
+      <span class="category-icon">{{ category.icon }}</span>
+      {{ category.name }}
+    </button>
+  </nav>
+
+  <!-- Botón del Carrito -->
+  <button class="cart-toggle-btn" (click)="showCart = !showCart">
+    🛒 Carrito ({{ cartItemCount }})
+    <span class="cart-total">${{ cartTotal.toFixed(2) }}</span>
+  </button>
+
+  <!-- Panel del Carrito -->
+  <div *ngIf="showCart" class="cart-panel">
+    <div class="cart-header">
+      <h3>Tu Pedido</h3>
+      <button (click)="showCart = false" class="close-cart">✕</button>
+    </div>
+
+    <div *ngIf="cart.length === 0" class="empty-cart">
+      <p>Tu carrito está vacío</p>
+    </div>
+
+    <div *ngIf="cart.length > 0" class="cart-items">
+      <div *ngFor="let cartItem of cart; let i = index" class="cart-item">
+        <img [src]="cartItem.item.image" [alt]="cartItem.item.name" class="cart-item-image">
+        
+        <div class="cart-item-details">
+          <h4>{{ cartItem.item.name }}</h4>
+          <p *ngIf="cartItem.selectedSize" class="item-size">
+            Tamaño: {{ cartItem.selectedSize }}
+          </p>
+          <p class="item-price">${{ getPriceWithSize(cartItem.item, cartItem.selectedSize || 'mediana').toFixed(2) }}</p>
+        </div>
+
+        <div class="cart-item-controls">
+          <button (click)="updateQuantity(i, cartItem.quantity - 1)" class="quantity-btn">-</button>
+          <span class="quantity">{{ cartItem.quantity }}</span>
+          <button (click)="updateQuantity(i, cartItem.quantity + 1)" class="quantity-btn">+</button>
+          <button (click)="removeFromCart(i)" class="remove-btn">🗑️</button>
+        </div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-total-section">
+          <strong>Total: ${{ cartTotal.toFixed(2) }}</strong>
+        </div>
+        <div class="cart-actions">
+          <button (click)="clearCart()" class="clear-cart-btn">Limpiar Carrito</button>
+          <button (click)="checkout()" class="checkout-btn">Realizar Pedido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grid de Productos -->
+  <div class="menu-grid">
+    <div 
+      *ngFor="let item of filteredItems" 
+      [class.unavailable]="!item.available"
+      class="menu-item"
+    >
+      <!-- Badges -->
+      <div class="item-badges">
+        <span *ngIf="item.popular" class="badge popular">🔥 Popular</span>
+        <span *ngIf="item.vegetarian" class="badge vegetarian">🌱 Vegetariano</span>
+        <span *ngIf="item.spicy" class="badge spicy">🌶️ Picante</span>
+        <span *ngIf="!item.available" class="badge unavailable">Agotado</span>
+      </div>
+
+      <img [src]="item.image" [alt]="item.name" class="item-image">
+
+      <div class="item-content">
+        <h3 class="item-name">{{ item.name }}</h3>
+        <p class="item-description">{{ item.description }}</p>
+
+        <!-- Ingredientes -->
+        <div *ngIf="item.ingredients" class="item-ingredients">
+          <strong>Ingredientes:</strong>
+          {{ item.ingredients.join(', ') }}
+        </div>
+
+        <!-- Tamaños -->
+        <div *ngIf="hasSizes(item)" class="item-sizes">
+          <div class="size-options">
+            <label *ngFor="let size of getAvailableSizes(item)" class="size-option">
+              <input 
+                type="radio" 
+                [name]="'size-' + item.id" 
+                [value]="size"
+                [(ngModel)]="selectedSize"
+              >
+              <span class="size-label">{{ size | titlecase }}: ${{ getPriceWithSize(item, size).toFixed(2) }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Precio y Acción -->
+        <div class="item-footer">
+          <span class="item-price">${{ item.price.toFixed(2) }}</span>
+          <button 
+            (click)="addToCart(item, hasSizes(item) ? selectedSize : undefined)"
+            [disabled]="!item.available"
+            class="add-to-cart-btn"
+            [class.disabled]="!item.available"
+          >
+            {{ item.available ? '🛒 Agregar' : 'Agotado' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mensaje si no hay resultados -->
+  <div *ngIf="filteredItems.length === 0" class="no-results">
+    <h3>No se encontraron productos</h3>
+    <p>Intenta con otros filtros o términos de búsqueda</p>
+  </div>
+</div>
